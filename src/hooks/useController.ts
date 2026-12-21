@@ -5,14 +5,15 @@ import type { useKeyboard } from "./useKeyboard";
 
 const { SPEED, JUMP, GRAVITY, GROUND, LIMIT } = PLAYER;
 
-// useKeyboard가 돌려주는 키 상태 모양 { w, a, s, d, space }
+// useKeyboard가 돌려주는 키 상태 모양 { w, a, s, d, space, z }
 type Keys = ReturnType<typeof useKeyboard>["current"];
 
-// 내 캐릭터 조종: 이동 + 점프 (나중에 앉기, 눕기도 여기에)
+// 내 캐릭터 조종: 이동 + 점프 + 앉기 (나중에 눕기도 여기에)
 export function useController() {
   const vy = useRef(0); // 위아래 속도 (+면 올라가는 중, -면 떨어지는 중)
+  const sitting = useRef(false); // 앉아 있는지
 
-  // useFrame 안에서 매 프레임 부를 함수
+  // useFrame 안에서 매 프레임 부를 함수. 앉아 있으면 true를 돌려준다
   return (p: Vector3, k: Keys, camera: Camera, delta: number) => {
     let dx = 0;
     let dz = 0;
@@ -49,5 +50,16 @@ export function useController() {
       p.y = GROUND; // 바닥에 세우고
       vy.current = 0; // 멈춘다
     }
+
+    // 앉기
+    //   Z를 누른 적이 있으면 한 번 처리하고 지운다 (useKeyboard에서 누른 순간 true로 기록)
+    const zPressed = k.z;
+    k.z = false;
+    //   바닥에 있을 때 Z를 누르면 앉기 ↔ 일어나기
+    if (zPressed && onGround) sitting.current = !sitting.current;
+    //   움직이거나 점프하면 자동으로 일어난다
+    if (len > 0 || k.space) sitting.current = false;
+
+    return sitting.current;
   };
 }

@@ -1,6 +1,6 @@
 const JUMP = 5; // 뛰어오르는 힘
 const GRAVITY = 15; // 중력 (클수록 빠르게 떨어짐)
-const GROUND = 0.5; // 바닥에 서 있을 때 높이 (상자 높이 ÷ 2)
+const GROUND = 0; // 바닥에 서 있을 때 높이 (캐릭터 발바닥이 0)
 
 export const PLAYER = {
   SPEED: 4, // 1초에 4m

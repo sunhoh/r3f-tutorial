@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { Wall } from "./Wall";
@@ -9,7 +10,6 @@ export function Lounge() {
   return (
     <div className="fixed inset-0 bg-[#faf7f2]">
       <Canvas camera={{ position: [0, 2.5, 5] }}>
-        ㅁㅇ
         {/* 조명: 없으면 다 까맣게 보임 */}
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 10, 5]} intensity={1.2} />
@@ -22,7 +22,10 @@ export function Lounge() {
         <Wall position={[-5, 1.5, 0]} size={[0.2, 3, 10]} />
         <Wall position={[5, 1.5, 0]} size={[0.2, 3, 10]} />
         <Wall position={[0, 1.5, 5]} size={[10, 3, 0.2]} />
-        <Player />
+        {/* .glb를 불러오는 동안 기다리기 */}
+        <Suspense fallback={null}>
+          <Player />
+        </Suspense>
         {/* 마우스로 화면 돌리기·확대 */}
         <OrbitControls
           makeDefault
