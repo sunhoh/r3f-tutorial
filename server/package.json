@@ -1,0 +1,29 @@
+{
+  "private": true,
+  "name": "gu-lounge-server",
+  "version": "0.1.0",
+  "description": "GU 라운지 멀티플레이 서버 (Colyseus)",
+  "type": "module",
+  "main": "build/index.js",
+  "engines": {
+    "node": ">= 22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "rimraf build && tsc -p tsconfig.build.json",
+    "start": "node build/index.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@colyseus/schema": "^5.0.14",
+    "@colyseus/tools": "^0.18.1",
+    "colyseus": "^0.18.2",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "rimraf": "^5.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.0.4"
+  }
+}
